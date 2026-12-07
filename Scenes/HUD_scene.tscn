@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ck7tjtrljudw4"]
+
+[ext_resource type="FontFile" uid="uid://bkikkgntmrln0" path="res://Ressources/Fonts/Melon Squishy.otf" id="1_5xbx2"]
+[ext_resource type="Script" uid="uid://bvbq0yhf0taul" path="res://Scripts/hud_script.gd" id="1_pn6bw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hhfpc"]
+font = ExtResource("1_5xbx2")
+font_color = Color(1, 0, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_445s5"]
+font = ExtResource("1_5xbx2")
+font_color = Color(1, 0, 1, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1980582495]
+script = ExtResource("1_pn6bw")
+
+[node name="LabelScore" type="Label" parent="." unique_id=195122270]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 39.0
+scale = Vector2(1.6430984, 1.6399996)
+text = "SCORE : "
+label_settings = SubResource("LabelSettings_hhfpc")
+
+[node name="LabelLives" type="Label" parent="." unique_id=277349492]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 56.0
+offset_right = 70.0
+offset_bottom = 79.0
+scale = Vector2(1.6485963, 1.6399996)
+text = "LIVES : "
+label_settings = SubResource("LabelSettings_445s5")
+
+[node name="ButtonStart" type="Button" parent="." unique_id=2004480903]
+unique_name_in_owner = true
+offset_left = 512.0
+offset_top = 288.0
+offset_right = 640.0
+offset_bottom = 359.0
+theme_override_colors/font_color = Color(0.8745098, 0, 0.8745098, 1)
+theme_override_fonts/font = ExtResource("1_5xbx2")
+theme_override_font_sizes/font_size = 31
+text = "START"

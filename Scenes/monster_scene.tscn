@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://by45n67issg4g"]
+
+[ext_resource type="Script" uid="uid://b8a8m54nn2m7o" path="res://Scripts/monster_script.gd" id="1_6mfkf"]
+[ext_resource type="Texture2D" uid="uid://dosvvnr6axmsk" path="res://Ressources/Assets/Enemies/Dragofeu.png" id="1_b81yp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hhfpc"]
+radius = 132.03409
+
+[node name="Monster" type="Area2D" unique_id=538728774]
+script = ExtResource("1_6mfkf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1498839716]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_hhfpc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=198025857]
+unique_name_in_owner = true
+scale = Vector2(0.7599989, 0.7599989)
+texture = ExtResource("1_b81yp")

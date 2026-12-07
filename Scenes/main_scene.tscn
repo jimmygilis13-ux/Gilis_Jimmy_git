@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dq8qhk0lc4byv"]
+
+[ext_resource type="Texture2D" uid="uid://cpg2xxyvw00rt" path="res://Ressources/Assets/background_01.png" id="1_52fb6"]
+[ext_resource type="Script" uid="uid://bkijsnnofflhq" path="res://Scripts/main_script.gd" id="1_x6ack"]
+[ext_resource type="PackedScene" uid="uid://ck7tjtrljudw4" path="res://Scenes/HUD_scene.tscn" id="2_jv6wh"]
+[ext_resource type="PackedScene" uid="uid://by45n67issg4g" path="res://Scenes/monster_scene.tscn" id="3_x6ack"]
+
+[node name="Main" type="Node" unique_id=1541735148]
+script = ExtResource("1_x6ack")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=922372716]
+unique_name_in_owner = true
+position = Vector2(564.2223, 325)
+scale = Vector2(0.6166666, 0.6182223)
+texture = ExtResource("1_52fb6")
+
+[node name="HUD" parent="." unique_id=1980582495 instance=ExtResource("2_jv6wh")]
+unique_name_in_owner = true
+
+[node name="Monster" parent="." unique_id=538728774 instance=ExtResource("3_x6ack")]
+unique_name_in_owner = true
+position = Vector2(-19, 514)
