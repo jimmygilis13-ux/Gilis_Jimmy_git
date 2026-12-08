@@ -9,4 +9,10 @@ func score_update(amount: int) -> void:
 	label_score.text = "SCORE : %d" % amount
 	
 func lives_update(amount: int) -> void:
-	label_lives.text = "LIVES : %d" % amount
+	var singulier: String = "LIFE "
+	var pluriel: String = "LIVES "
+	if amount == 1 :
+		label_lives.text = "%s : %d" % [singulier, amount]
+	
+	else:
+		label_lives.text = "%s : %d" % [pluriel, amount]

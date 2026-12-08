@@ -14,6 +14,7 @@ func _process(delta: float) -> void:
 		
 func _ready() -> void:
 	monster.died.connect(_on_monster_died)
+	hud.lives_update(5)
 
 func _on_monster_died() -> void:
 	print("Je suis Main, et le monstre est mort!")
