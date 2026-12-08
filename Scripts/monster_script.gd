@@ -5,6 +5,9 @@ class_name Monster
 
 @export var speed: float = 200
 @export var target: Node2D
+@export var hp: int = 3
+@export var damage: int = 1
+
 
 func _process(delta: float) -> void:
 	if global_position.x < target.global_position.x :
@@ -15,4 +18,7 @@ func _process(delta: float) -> void:
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("shoot"):
-		print("clic")
+		hp -= damage
+		print("PV restants : ", hp)
+		if hp <= 0:
+			queue_free()
