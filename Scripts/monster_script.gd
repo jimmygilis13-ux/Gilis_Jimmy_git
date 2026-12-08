@@ -11,3 +11,8 @@ func _process(delta: float) -> void:
 		global_position.x += delta * speed
 	else:
 		global_position.x += delta * 0
+
+
+func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event.is_action_pressed("shoot"):
+		print("clic")
