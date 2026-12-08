@@ -7,5 +7,7 @@ class_name Monster
 @export var target: Node2D
 
 func _process(delta: float) -> void:
-	position.x += delta * speed
-	if Monster 
+	if global_position.x < target.global_position.x :
+		global_position.x += delta * speed
+	else:
+		global_position.x += delta * 0
