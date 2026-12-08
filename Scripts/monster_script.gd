@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("shoot"):
 		hp -= damage
-		print("PV restants : ", hp)
+		print("PV restants : ", hp) #TEST
 		if hp <= 0:
 			died.emit()
 			queue_free()

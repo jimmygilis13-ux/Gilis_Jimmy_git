@@ -9,6 +9,7 @@
 
 [node name="Main" type="Node" unique_id=1541735148]
 script = ExtResource("1_x6ack")
+monster_scene = ExtResource("3_x6ack")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=922372716]
 unique_name_in_owner = true
@@ -18,11 +19,6 @@ texture = ExtResource("1_52fb6")
 
 [node name="HUD" parent="." unique_id=1980582495 instance=ExtResource("2_jv6wh")]
 unique_name_in_owner = true
-
-[node name="Monster" parent="." unique_id=538728774 node_paths=PackedStringArray("target") instance=ExtResource("3_x6ack")]
-unique_name_in_owner = true
-position = Vector2(-19, 514)
-target = NodePath("../TargetBonbons")
 
 [node name="Laser" type="AudioStreamPlayer2D" parent="." unique_id=526654149]
 stream = ExtResource("5_iacmt")
