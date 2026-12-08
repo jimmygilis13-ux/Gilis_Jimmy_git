@@ -5,6 +5,9 @@ extends Node
 @onready var laser: AudioStreamPlayer2D = $Laser
 @onready var monster_died: AudioStreamPlayer2D = $MonsterDied
 
+var score: int = 0
+var lives: int = 5
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		laser.play()
