@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8a8m54nn2m7o" path="res://Scripts/monster_script.gd" id="1_6mfkf"]
 [ext_resource type="Texture2D" uid="uid://dosvvnr6axmsk" path="res://Ressources/Assets/Enemies/Dragofeu.png" id="1_b81yp"]
+[ext_resource type="AudioStream" uid="uid://d332u22oghr1o" path="res://Ressources/Sounds/fallmeteor.mp3" id="3_m3kkw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hhfpc"]
 radius = 132.03409
@@ -17,5 +18,8 @@ shape = SubResource("CircleShape2D_hhfpc")
 unique_name_in_owner = true
 scale = Vector2(0.7599989, 0.7599989)
 texture = ExtResource("1_b81yp")
+
+[node name="MiamMiam" type="AudioStreamPlayer2D" parent="." unique_id=1620603004]
+stream = ExtResource("3_m3kkw")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

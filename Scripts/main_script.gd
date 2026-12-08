@@ -13,10 +13,14 @@ func _process(delta: float) -> void:
 		laser.play()
 		
 func _ready() -> void:
-	monster.died.connect(_on_monster_died)
+	monster.died.connect(on_monster_died)
+	monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)
 	hud.lives_update(5)
+	
+func on_monster_reaches_sweeties() -> void:
+	print("Je le monstre, je mange des bonbons!")
 
-func _on_monster_died() -> void:
+func on_monster_died() -> void:
 	print("Je suis Main, et le monstre est mort!")
 	score += 1
 	hud.score_update(score)
