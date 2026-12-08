@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ck7tjtrljudw4" path="res://Scenes/HUD_scene.tscn" id="2_jv6wh"]
 [ext_resource type="PackedScene" uid="uid://by45n67issg4g" path="res://Scenes/monster_scene.tscn" id="3_x6ack"]
 [ext_resource type="AudioStream" uid="uid://lhsyx5yiokgq" path="res://Ressources/Sounds/Explosion.mp3" id="5_iacmt"]
+[ext_resource type="AudioStream" uid="uid://d332u22oghr1o" path="res://Ressources/Sounds/fallmeteor.mp3" id="6_6ev3c"]
 
 [node name="Main" type="Node" unique_id=1541735148]
 script = ExtResource("1_x6ack")
@@ -23,8 +24,11 @@ unique_name_in_owner = true
 position = Vector2(-19, 514)
 target = NodePath("../TargetBonbons")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=526654149]
+[node name="Laser" type="AudioStreamPlayer2D" parent="." unique_id=526654149]
 stream = ExtResource("5_iacmt")
 
 [node name="TargetBonbons" type="Marker2D" parent="." unique_id=995328683]
 position = Vector2(993, 570)
+
+[node name="MonsterDied" type="AudioStreamPlayer2D" parent="." unique_id=1003501372]
+stream = ExtResource("6_6ev3c")

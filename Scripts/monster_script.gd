@@ -8,6 +8,7 @@ class_name Monster
 @export var hp: int = 3
 @export var damage: int = 1
 
+signal died
 
 func _process(delta: float) -> void:
 	if global_position.x < target.global_position.x :
@@ -21,4 +22,5 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		hp -= damage
 		print("PV restants : ", hp)
 		if hp <= 0:
+			died.emit()
 			queue_free()
