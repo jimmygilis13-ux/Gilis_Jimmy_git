@@ -17,4 +17,7 @@ func _ready() -> void:
 
 func _on_monster_died() -> void:
 	print("Je suis Main, et le monstre est mort!")
+	score += 1
+	hud.score_update(score)
 	monster_died.play()
+	
