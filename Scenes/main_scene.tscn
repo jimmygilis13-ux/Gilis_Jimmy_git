@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://by45n67issg4g" path="res://Scenes/monster_scene.tscn" id="3_x6ack"]
 [ext_resource type="AudioStream" uid="uid://bth1byh8msrjs" path="res://Ressources/Sounds/PEW.mp3" id="5_6ev3c"]
 [ext_resource type="AudioStream" uid="uid://dhcmy4fuk2x2w" path="res://Ressources/Sounds/MonsterDeath.mp3" id="6_maf8m"]
+[ext_resource type="AudioStream" uid="uid://d3hp7yiljucyn" path="res://Ressources/Sounds/MiamMiam.mp3" id="7_maf8m"]
 
 [node name="Main" type="Node" unique_id=1541735148]
 script = ExtResource("1_x6ack")
@@ -28,3 +29,6 @@ position = Vector2(993, 570)
 
 [node name="MonsterDied" type="AudioStreamPlayer2D" parent="." unique_id=1003501372]
 stream = ExtResource("6_maf8m")
+
+[node name="MiamMiam" type="AudioStreamPlayer2D" parent="." unique_id=122336692]
+stream = ExtResource("7_maf8m")

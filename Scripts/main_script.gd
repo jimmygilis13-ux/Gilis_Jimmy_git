@@ -1,9 +1,12 @@
 extends Node
 
-@onready var hud: HUD = %HUD
-#@onready var monster: Monster = %Monster
+
 @onready var laser: AudioStreamPlayer2D = $Laser
 @onready var monster_died: AudioStreamPlayer2D = $MonsterDied
+@onready var miam_miam: AudioStreamPlayer2D = $MiamMiam
+
+@onready var target_bonbons: Marker2D = $TargetBonbons
+@onready var hud: HUD = %HUD
 
 @export var monster_scene: PackedScene
 
@@ -15,13 +18,12 @@ func _process(delta: float) -> void:
 		laser.play()
 		
 func _ready() -> void:
-	#monster.died.connect(on_monster_died)
-	#monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)
 	hud.lives_update(5)
 	hud.score_update(0)
 	monster_spawner()
 	
 func on_monster_reaches_sweeties() -> void:
+	miam_miam.play()
 	lives -= 1
 	hud.lives_update(lives)
 
@@ -32,6 +34,8 @@ func on_monster_died() -> void:
 
 func monster_spawner() -> void:
 	var monster : Node2D = monster_scene.instantiate()
-	monster.position = Vector2(-100, 0)
+	monster.position = Vector2(-100, 525)
 	add_child(monster)
-	
+	monster.target = target_bonbons
+	monster.died.connect(on_monster_died)
+	monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)

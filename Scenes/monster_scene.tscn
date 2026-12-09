@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8a8m54nn2m7o" path="res://Scripts/monster_script.gd" id="1_6mfkf"]
 [ext_resource type="Texture2D" uid="uid://dosvvnr6axmsk" path="res://Ressources/Assets/Enemies/Dragofeu.png" id="1_b81yp"]
-[ext_resource type="AudioStream" uid="uid://d332u22oghr1o" path="res://Ressources/Sounds/fallmeteor.mp3" id="3_m3kkw"]
+[ext_resource type="AudioStream" uid="uid://d3hp7yiljucyn" path="res://Ressources/Sounds/MiamMiam.mp3" id="3_m3kkw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hhfpc"]
 radius = 132.03409
