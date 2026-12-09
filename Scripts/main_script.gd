@@ -20,8 +20,17 @@ func _process(delta: float) -> void:
 func _ready() -> void:
 	hud.lives_update(5)
 	hud.score_update(0)
-	monster_spawner()
+	for i in range(5):
+		monster_spawner(i)
 	
+func monster_spawner(index: int) -> void:
+	var monster : Node2D = monster_scene.instantiate()
+	monster.position = Vector2(- 1000 + index * 200, 525)
+	monster.target = target_bonbons
+	monster.died.connect(on_monster_died)
+	monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)
+	add_child(monster)
+
 func on_monster_reaches_sweeties() -> void:
 	miam_miam.play()
 	lives -= 1
@@ -31,11 +40,3 @@ func on_monster_died() -> void:
 	score += 1
 	hud.score_update(score)
 	monster_died.play()
-
-func monster_spawner() -> void:
-	var monster : Node2D = monster_scene.instantiate()
-	monster.position = Vector2(-100, 525)
-	add_child(monster)
-	monster.target = target_bonbons
-	monster.died.connect(on_monster_died)
-	monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)
