@@ -19,6 +19,7 @@ func _ready() -> void:
 	#monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)
 	hud.lives_update(5)
 	hud.score_update(0)
+	monster_spawner()
 	
 func on_monster_reaches_sweeties() -> void:
 	lives -= 1
@@ -28,4 +29,9 @@ func on_monster_died() -> void:
 	score += 1
 	hud.score_update(score)
 	monster_died.play()
+
+func monster_spawner() -> void:
+	var monster : Node2D = monster_scene.instantiate()
+	monster.position = Vector2(-100, 0)
+	add_child(monster)
 	
