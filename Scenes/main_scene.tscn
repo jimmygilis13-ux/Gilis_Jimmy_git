@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bkijsnnofflhq" path="res://Scripts/main_script.gd" id="1_x6ack"]
 [ext_resource type="PackedScene" uid="uid://f4d8snh8bwfh" path="res://Scenes/children_scene/snake_scene.tscn" id="2_huasi"]
 [ext_resource type="PackedScene" uid="uid://ck7tjtrljudw4" path="res://Scenes/HUD_scene.tscn" id="2_jv6wh"]
+[ext_resource type="PackedScene" uid="uid://cypa2qjc6l17b" path="res://Scenes/children_scene/dragofeu_scene.tscn" id="2_mai8y"]
+[ext_resource type="PackedScene" uid="uid://dhiyt8y2hx2mr" path="res://Scenes/children_scene/louve_scene.tscn" id="3_76v2p"]
 [ext_resource type="AudioStream" uid="uid://bth1byh8msrjs" path="res://Ressources/Sounds/PEW.mp3" id="5_6ev3c"]
 [ext_resource type="AudioStream" uid="uid://dhcmy4fuk2x2w" path="res://Ressources/Sounds/MonsterDeath.mp3" id="6_maf8m"]
 [ext_resource type="AudioStream" uid="uid://d3hp7yiljucyn" path="res://Ressources/Sounds/MiamMiam.mp3" id="7_maf8m"]
@@ -11,7 +13,7 @@
 
 [node name="Main" type="Node" unique_id=1541735148]
 script = ExtResource("1_x6ack")
-monster_scene = ExtResource("2_huasi")
+monster_scenes = Array[PackedScene]([ExtResource("2_mai8y"), ExtResource("3_76v2p"), ExtResource("2_huasi")])
 
 [node name="Background" type="Sprite2D" parent="." unique_id=922372716]
 unique_name_in_owner = true

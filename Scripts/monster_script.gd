@@ -2,7 +2,6 @@ extends Area2D
 class_name Monster
 
 @onready var sprite_2d: Sprite2D = %Sprite2D
-@onready var aouch: AudioStreamPlayer2D = $Aouch
 
 @export var speed: float = 200
 @export var target: Node2D

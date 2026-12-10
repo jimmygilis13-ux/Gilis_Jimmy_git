@@ -1,6 +1,5 @@
 extends Node
 
-
 @onready var laser: AudioStreamPlayer2D = $Laser
 @onready var monster_died: AudioStreamPlayer2D = $MonsterDied
 @onready var miam_miam: AudioStreamPlayer2D = $MiamMiam
@@ -8,7 +7,7 @@ extends Node
 @onready var target_bonbons: Marker2D = $TargetBonbons
 @onready var hud: HUD = %HUD
 
-@export var monster_scene: PackedScene
+@export var monster_scenes: Array[PackedScene]
 
 var score: int = 0
 var lives: int = 5
@@ -24,7 +23,7 @@ func _ready() -> void:
 		monster_spawner(i)
 	
 func monster_spawner(index: int) -> void:
-	var monster : Node2D = monster_scene.instantiate()
+	var monster : Monster = monster_scenes.pick_random().instantiate()
 	monster.position = Vector2(- 1000 + index * 200, 525)
 	monster.target = target_bonbons
 	monster.died.connect(on_monster_died)
