@@ -23,7 +23,7 @@ func set_state(new_state: GameState) -> void:
 				monster_spawner(i)
 		GameState.LOST:
 			print("Partie perdue")
-		GameState.WAITING:
+		GameState.RUNNING:
 			pass
 
 func _process(delta: float) -> void:
@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 func _ready() -> void:
 	hud.lives_update(5)
 	hud.score_update(0)
-	
+	set_state(GameState.RUNNING)
 		
 func monster_spawner(index: int) -> void:
 	var monster : Monster = monster_scenes.pick_random().instantiate()
