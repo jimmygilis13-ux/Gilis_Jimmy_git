@@ -37,6 +37,7 @@ func on_monster_reaches_sweeties() -> void:
 	hud.lives_update(lives)
 
 func on_monster_died() -> void:
+	monster_died.play()
 	score += 1
 	hud.score_update(score)
-	monster_died.play()
+	

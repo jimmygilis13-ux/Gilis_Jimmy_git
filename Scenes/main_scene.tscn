@@ -2,15 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://cpg2xxyvw00rt" path="res://Ressources/Assets/background_01.png" id="1_52fb6"]
 [ext_resource type="Script" uid="uid://bkijsnnofflhq" path="res://Scripts/main_script.gd" id="1_x6ack"]
+[ext_resource type="PackedScene" uid="uid://cypa2qjc6l17b" path="res://Scenes/childrens_scene/dragofeu_scene.tscn" id="2_huasi"]
 [ext_resource type="PackedScene" uid="uid://ck7tjtrljudw4" path="res://Scenes/HUD_scene.tscn" id="2_jv6wh"]
-[ext_resource type="PackedScene" uid="uid://by45n67issg4g" path="res://Scenes/monster_scene.tscn" id="3_x6ack"]
 [ext_resource type="AudioStream" uid="uid://bth1byh8msrjs" path="res://Ressources/Sounds/PEW.mp3" id="5_6ev3c"]
 [ext_resource type="AudioStream" uid="uid://dhcmy4fuk2x2w" path="res://Ressources/Sounds/MonsterDeath.mp3" id="6_maf8m"]
 [ext_resource type="AudioStream" uid="uid://d3hp7yiljucyn" path="res://Ressources/Sounds/MiamMiam.mp3" id="7_maf8m"]
+[ext_resource type="AudioStream" uid="uid://blw6gqrhpt788" path="res://Ressources/Sounds/Aouch.mp3" id="8_huasi"]
 
 [node name="Main" type="Node" unique_id=1541735148]
 script = ExtResource("1_x6ack")
-monster_scene = ExtResource("3_x6ack")
+monster_scene = ExtResource("2_huasi")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=922372716]
 unique_name_in_owner = true
@@ -32,3 +33,6 @@ stream = ExtResource("6_maf8m")
 
 [node name="MiamMiam" type="AudioStreamPlayer2D" parent="." unique_id=122336692]
 stream = ExtResource("7_maf8m")
+
+[node name="Aouch" type="AudioStreamPlayer2D" parent="." unique_id=433257013]
+stream = ExtResource("8_huasi")

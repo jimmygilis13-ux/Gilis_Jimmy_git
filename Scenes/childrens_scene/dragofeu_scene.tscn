@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cypa2qjc6l17b"]
+
+[ext_resource type="PackedScene" uid="uid://by45n67issg4g" path="res://Scenes/monster_scene.tscn" id="1_kiong"]
+[ext_resource type="Script" uid="uid://dfuxopj2y7lvm" path="res://Scripts/childrens_script/dragofeu_script.gd" id="2_tr2et"]
+
+[node name="Dragofeu" unique_id=538728774 instance=ExtResource("1_kiong")]
+script = ExtResource("2_tr2et")

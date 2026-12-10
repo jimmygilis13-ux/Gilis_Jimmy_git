@@ -2,6 +2,7 @@ extends Area2D
 class_name Monster
 
 @onready var sprite_2d: Sprite2D = %Sprite2D
+@onready var aouch: AudioStreamPlayer2D = $Aouch
 
 @export var speed: float = 200
 @export var target: Node2D
@@ -17,12 +18,11 @@ func _process(delta: float) -> void:
 		global_position.x += delta * speed
 	else:
 		has_reached_sweeties.emit()
-		queue_free() #j'aimerais ajouter un son "miam miam" avant qu'il disparaisse, ou quand il disparait. Probleme avec le process. 
+		queue_free() 
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("shoot"):
 		hp -= damage
-		print("PV restants : ", hp) #TEST
 		if hp <= 0:
 			died.emit()
 			queue_free()
