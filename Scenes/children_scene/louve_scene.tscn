@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dhiyt8y2hx2mr"]
+
+[ext_resource type="PackedScene" uid="uid://by45n67issg4g" path="res://Scenes/monster_scene.tscn" id="1_v35ng"]
+[ext_resource type="Script" uid="uid://b8r8mbr3u4mbl" path="res://Scripts/children_script/louve_script.gd" id="2_utqnx"]
+
+[node name="Louve" unique_id=538728774 instance=ExtResource("1_v35ng")]
+script = ExtResource("2_utqnx")
