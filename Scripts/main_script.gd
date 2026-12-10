@@ -12,6 +12,20 @@ extends Node
 var score: int = 0
 var lives: int = 5
 
+enum GameState { WAITING, RUNNING, LOST }
+var game_state: GameState = GameState.WAITING
+
+func set_state(new_state: GameState) -> void:
+	game_state = new_state
+	match game_state:
+		GameState.RUNNING:
+			for i in range(5):
+				monster_spawner(i)
+		GameState.LOST:
+			print("Partie perdue")
+		GameState.WAITING:
+			pass
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		laser.play()
@@ -19,9 +33,8 @@ func _process(delta: float) -> void:
 func _ready() -> void:
 	hud.lives_update(5)
 	hud.score_update(0)
-	for i in range(5):
-		monster_spawner(i)
 	
+		
 func monster_spawner(index: int) -> void:
 	var monster : Monster = monster_scenes.pick_random().instantiate()
 	monster.position = Vector2(- 1000 + index * 200, 525)
@@ -34,6 +47,9 @@ func on_monster_reaches_sweeties() -> void:
 	miam_miam.play()
 	lives -= 1
 	hud.lives_update(lives)
+	if lives <= 0 and game_state != GameState.LOST:
+		set_state(GameState.LOST)
+	
 
 func on_monster_died() -> void:
 	monster_died.play()
