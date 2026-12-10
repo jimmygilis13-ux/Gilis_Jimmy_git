@@ -5,5 +5,5 @@
 
 [node name="Dragofeu" unique_id=538728774 instance=ExtResource("1_kiong")]
 script = ExtResource("2_tr2et")
-speed = 100.0
+speed = 110.0
 hp = 4
