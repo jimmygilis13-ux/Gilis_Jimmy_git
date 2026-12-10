@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cpg2xxyvw00rt" path="res://Ressources/Assets/background_01.png" id="1_52fb6"]
 [ext_resource type="Script" uid="uid://bkijsnnofflhq" path="res://Scripts/main_script.gd" id="1_x6ack"]
-[ext_resource type="PackedScene" uid="uid://cypa2qjc6l17b" path="res://Scenes/children_scene/dragofeu_scene.tscn" id="2_huasi"]
+[ext_resource type="PackedScene" uid="uid://dhiyt8y2hx2mr" path="res://Scenes/children_scene/louve_scene.tscn" id="2_huasi"]
 [ext_resource type="PackedScene" uid="uid://ck7tjtrljudw4" path="res://Scenes/HUD_scene.tscn" id="2_jv6wh"]
 [ext_resource type="AudioStream" uid="uid://bth1byh8msrjs" path="res://Ressources/Sounds/PEW.mp3" id="5_6ev3c"]
 [ext_resource type="AudioStream" uid="uid://dhcmy4fuk2x2w" path="res://Ressources/Sounds/MonsterDeath.mp3" id="6_maf8m"]

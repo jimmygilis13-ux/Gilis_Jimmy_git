@@ -2,6 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://by45n67issg4g" path="res://Scenes/monster_scene.tscn" id="1_aj3qi"]
 [ext_resource type="Script" uid="uid://d1cwj15ndnp3h" path="res://Scripts/children_script/snake_script.gd" id="2_1c2ws"]
+[ext_resource type="Texture2D" uid="uid://qa5qcifobuh2" path="res://Ressources/Assets/Enemies/Serpent.png" id="3_1c2ws"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1efj"]
+size = Vector2(404, 169)
 
 [node name="Snake" unique_id=538728774 instance=ExtResource("1_aj3qi")]
 script = ExtResource("2_1c2ws")
+speed = 150.0
+hp = 1
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1498839716]
+position = Vector2(-1, 2.5)
+shape = SubResource("RectangleShape2D_m1efj")
+
+[node name="Sprite2D" parent="." index="1" unique_id=198025857]
+texture = ExtResource("3_1c2ws")
