@@ -5,6 +5,12 @@ class_name HUD
 @onready var label_lives: Label = %LabelLives
 @onready var button_start: Button = %ButtonStart
 
+signal start_pressed
+
+func _ready() -> void:
+	button_start.pressed
+	start_pressed.emit()
+
 func score_update(amount: int) -> void:
 	label_score.text = "SCORE : %d" % amount
 	

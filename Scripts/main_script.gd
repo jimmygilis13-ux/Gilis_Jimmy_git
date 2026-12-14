@@ -23,17 +23,19 @@ func set_state(new_state: GameState) -> void:
 				monster_spawner(i)
 		GameState.LOST:
 			print("Partie perdue")
-		GameState.RUNNING:
+		GameState.WAITING:
 			pass
+			
+func _ready() -> void:
+	hud.lives_update(5)
+	hud.score_update(0)
+	#set_state(GameState.RUNNING)
+	hud.start_pressed.connect(on_start_pressed)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		laser.play()
 		
-func _ready() -> void:
-	hud.lives_update(5)
-	hud.score_update(0)
-	set_state(GameState.RUNNING)
 		
 func monster_spawner(index: int) -> void:
 	var monster : Monster = monster_scenes.pick_random().instantiate()
@@ -55,4 +57,6 @@ func on_monster_died() -> void:
 	monster_died.play()
 	score += 1
 	hud.score_update(score)
-	
+
+func on_start_pressed() -> void:
+	set_state(GameState.RUNNING)

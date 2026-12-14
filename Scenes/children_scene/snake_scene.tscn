@@ -9,8 +9,8 @@ size = Vector2(404, 169)
 
 [node name="Snake" unique_id=538728774 instance=ExtResource("1_aj3qi")]
 script = ExtResource("2_1c2ws")
-speed = 150.0
-hp = 1
+speed = 300.0
+hp = 2
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1498839716]
 position = Vector2(-1, 2.5)
