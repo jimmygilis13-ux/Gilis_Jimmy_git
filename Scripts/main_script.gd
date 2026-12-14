@@ -3,6 +3,7 @@ extends Node
 @onready var laser: AudioStreamPlayer2D = $Laser
 @onready var monster_died: AudioStreamPlayer2D = $MonsterDied
 @onready var miam_miam: AudioStreamPlayer2D = $MiamMiam
+@onready var vivi_lost: AudioStreamPlayer2D = $ViviLost
 
 @onready var target_bonbons: Marker2D = $TargetBonbons
 @onready var hud: HUD = %HUD
@@ -22,7 +23,8 @@ func set_state(new_state: GameState) -> void:
 			for i in range(5):
 				monster_spawner(i)
 		GameState.LOST:
-			print("Partie perdue")
+			hud.game_over_visible()
+			vivi_lost.play()
 		GameState.WAITING:
 			pass
 			
@@ -35,8 +37,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		laser.play()
-		
-		
+
 func monster_spawner(index: int) -> void:
 	var monster : Monster = monster_scenes.pick_random().instantiate()
 	monster.position = Vector2(- 1000 + index * 200, 525)
@@ -52,7 +53,6 @@ func on_monster_reaches_sweeties() -> void:
 	if lives <= 0 and game_state != GameState.LOST:
 		set_state(GameState.LOST)
 	
-
 func on_monster_died() -> void:
 	monster_died.play()
 	score += 1

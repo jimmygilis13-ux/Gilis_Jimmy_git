@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://dhcmy4fuk2x2w" path="res://Ressources/Sounds/MonsterDeath.mp3" id="6_maf8m"]
 [ext_resource type="AudioStream" uid="uid://d3hp7yiljucyn" path="res://Ressources/Sounds/MiamMiam.mp3" id="7_maf8m"]
 [ext_resource type="AudioStream" uid="uid://blw6gqrhpt788" path="res://Ressources/Sounds/Aouch.mp3" id="8_huasi"]
+[ext_resource type="AudioStream" uid="uid://bup0bqubvur1j" path="res://Ressources/Sounds/ViviLost.mp3" id="11_76v2p"]
 
 [node name="Main" type="Node" unique_id=1541735148]
 script = ExtResource("1_x6ack")
@@ -38,3 +39,6 @@ stream = ExtResource("7_maf8m")
 
 [node name="Aouch" type="AudioStreamPlayer2D" parent="." unique_id=433257013]
 stream = ExtResource("8_huasi")
+
+[node name="ViviLost" type="AudioStreamPlayer2D" parent="." unique_id=1976630777]
+stream = ExtResource("11_76v2p")
