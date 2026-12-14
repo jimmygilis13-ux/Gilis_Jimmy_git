@@ -8,15 +8,17 @@ class_name HUD
 signal start_pressed
 
 func _ready() -> void:
-	button_start.pressed
+	button_start.pressed.connect(on_button_start_pressed)
+	
+func on_button_start_pressed() -> void:
 	start_pressed.emit()
 
 func score_update(amount: int) -> void:
 	label_score.text = "SCORE : %d" % amount
 	
 func lives_update(amount: int) -> void:
-	var singular: String = "LIFE "
-	var plural: String = "LIVES "
+	var singular: String = "LIFE"
+	var plural: String = "LIVES"
 	if amount == 1 :
 		label_lives.text = "%s : %d" % [singular, amount]
 	
