@@ -11,6 +11,11 @@ font_color = Color(1, 0, 1, 1)
 font = ExtResource("1_5xbx2")
 font_color = Color(1, 0, 1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_54sln"]
+font = ExtResource("1_5xbx2")
+font_size = 70
+font_color = Color(1, 0, 1, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=1980582495]
 script = ExtResource("1_pn6bw")
 
@@ -44,3 +49,13 @@ theme_override_colors/font_color = Color(0.8745098, 0, 0.8745098, 1)
 theme_override_fonts/font = ExtResource("1_5xbx2")
 theme_override_font_sizes/font_size = 31
 text = "START"
+
+[node name="LabelGameOver" type="Label" parent="." unique_id=2139902300]
+unique_name_in_owner = true
+visible = false
+offset_left = 368.0
+offset_top = 280.0
+offset_right = 786.0
+offset_bottom = 369.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_54sln")

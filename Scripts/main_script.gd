@@ -60,3 +60,5 @@ func on_monster_died() -> void:
 
 func on_start_pressed() -> void:
 	set_state(GameState.RUNNING)
+	hud.button_start.visible = false
+	
