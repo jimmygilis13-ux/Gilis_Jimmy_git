@@ -42,3 +42,6 @@ stream = ExtResource("8_huasi")
 
 [node name="ViviLost" type="AudioStreamPlayer2D" parent="." unique_id=1976630777]
 stream = ExtResource("11_76v2p")
+
+[node name="TimerSpawn" type="Timer" parent="." unique_id=1243959153]
+wait_time = 2.0

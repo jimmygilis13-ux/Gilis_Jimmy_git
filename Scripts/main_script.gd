@@ -7,6 +7,7 @@ extends Node
 
 @onready var target_bonbons: Marker2D = $TargetBonbons
 @onready var hud: HUD = %HUD
+@onready var timer_spawn: Timer = $TimerSpawn
 
 @export var monster_scenes: Array[PackedScene]
 
@@ -20,11 +21,16 @@ func set_state(new_state: GameState) -> void:
 	game_state = new_state
 	match game_state:
 		GameState.RUNNING:
-			for i in range(5):
-				monster_spawner(i)
+			timer_spawn.start()
+			#for i in range(5):
+			#	monster_spawner(i)
 		GameState.LOST:
 			hud.game_over_visible()
 			vivi_lost.play()
+			timer_spawn.stop()
+			for child in get_children():
+				if child is Monster:
+					child.queue_free()
 		GameState.WAITING:
 			pass
 			
@@ -33,14 +39,18 @@ func _ready() -> void:
 	hud.score_update(0)
 	#set_state(GameState.RUNNING)
 	hud.start_pressed.connect(on_start_pressed)
+	timer_spawn.timeout.connect(timer_end)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		laser.play()
 
+func timer_end() -> void:
+	monster_spawner(0)
+
 func monster_spawner(index: int) -> void:
 	var monster : Monster = monster_scenes.pick_random().instantiate()
-	monster.position = Vector2(- 1000 + index * 200, 525)
+	monster.position = Vector2(- 100 + index * 200, 525)
 	monster.target = target_bonbons
 	monster.died.connect(on_monster_died)
 	monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)
@@ -61,4 +71,5 @@ func on_monster_died() -> void:
 func on_start_pressed() -> void:
 	set_state(GameState.RUNNING)
 	hud.button_start.visible = false
+	
 	
