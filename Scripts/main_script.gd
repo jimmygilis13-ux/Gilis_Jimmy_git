@@ -19,6 +19,8 @@ extends Node
 var score: int = 0
 var lives: int = 5
 var points_by_monsters: Dictionary[String, int] = {"Dragofeu": 3, "Louve": 2, "Snake" : 1}
+var next_treshold: int = 10
+var speed_multiplier: float = 1.0
 
 enum GameState { WAITING, RUNNING, LOST }
 var game_state: GameState = GameState.WAITING
@@ -74,6 +76,7 @@ func monster_spawner(index: int) -> void:
 	monster.target = target_bonbons
 	monster.died.connect(on_monster_died)
 	monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)
+	monster.speed *= speed_multiplier
 	add_child(monster)
 
 func on_monster_reaches_sweeties() -> void:
@@ -87,6 +90,10 @@ func on_monster_died(monster_name: String) -> void:
 	monster_died.play()
 	score += points_by_monsters.get(monster_name, score)
 	hud.score_update(score)
+	if score >= next_treshold:
+		timer_spawn.wait_time /= 1.2
+		speed_multiplier *= 1.2
+		next_treshold += 10
 	
 
 func on_start_pressed() -> void:
