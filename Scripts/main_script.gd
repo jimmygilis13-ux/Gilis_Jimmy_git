@@ -82,10 +82,11 @@ func on_monster_reaches_sweeties() -> void:
 	if lives <= 0 and game_state != GameState.LOST:
 		set_state(GameState.LOST)
 	
-func on_monster_died() -> void:
+func on_monster_died(monster_name: String) -> void:
 	monster_died.play()
 	score += 1
 	hud.score_update(score)
+	
 
 func on_start_pressed() -> void:
 	set_state(GameState.RUNNING)

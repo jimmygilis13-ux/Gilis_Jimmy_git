@@ -11,6 +11,7 @@ size = Vector2(404, 169)
 script = ExtResource("2_1c2ws")
 speed = 300.0
 hp = 2
+monster_name = "Snake"
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1498839716]
 position = Vector2(-1, 2.5)

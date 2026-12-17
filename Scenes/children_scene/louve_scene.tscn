@@ -6,6 +6,7 @@
 
 [node name="Louve" unique_id=538728774 instance=ExtResource("1_v35ng")]
 script = ExtResource("2_utqnx")
+monster_name = "Louve"
 
 [node name="Sprite2D" parent="." index="1" unique_id=198025857]
 scale = Vector2(0.5931758, 0.5846868)

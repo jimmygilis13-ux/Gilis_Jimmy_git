@@ -7,3 +7,4 @@
 script = ExtResource("2_tr2et")
 speed = 110.0
 hp = 4
+monster_name = "Dragofeu"

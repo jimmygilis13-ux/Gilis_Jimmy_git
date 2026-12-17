@@ -8,8 +8,9 @@ class_name Monster
 
 @export var hp: int = 3
 @export var damage: int = 1
+@export var monster_name: String
 
-signal died
+signal died(monster_name: String)
 signal has_reached_sweeties
 
 func _process(delta: float) -> void:
@@ -26,5 +27,5 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("shoot"):
 		hp -= damage
 		if hp <= 0:
-			died.emit()
+			died.emit(monster_name)
 			queue_free()
