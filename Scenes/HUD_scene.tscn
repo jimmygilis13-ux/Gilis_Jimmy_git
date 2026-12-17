@@ -11,6 +11,11 @@ font_color = Color(1, 0, 1, 1)
 font = ExtResource("1_5xbx2")
 font_color = Color(1, 0, 1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_76v2p"]
+font = ExtResource("1_5xbx2")
+font_size = 28
+font_color = Color(1, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_54sln"]
 font = ExtResource("1_5xbx2")
 font_size = 111
@@ -38,6 +43,15 @@ offset_bottom = 79.0
 scale = Vector2(1.6485963, 1.6399996)
 text = "LIVES : "
 label_settings = SubResource("LabelSettings_445s5")
+
+[node name="LabelDifficulty" type="Label" parent="." unique_id=1772062752]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 96.0
+offset_right = 128.0
+offset_bottom = 120.0
+text = "DIFFICULTY :"
+label_settings = SubResource("LabelSettings_76v2p")
 
 [node name="ButtonStart" type="Button" parent="." unique_id=2004480903]
 unique_name_in_owner = true

@@ -45,11 +45,12 @@ func set_state(new_state: GameState) -> void:
 func _ready() -> void:
 	hud.lives_update(5)
 	hud.score_update(0)
+	hud.difficulty_update(1)
 	#set_state(GameState.RUNNING)
 	hud.start_pressed.connect(on_start_pressed)
 	timer_spawn.timeout.connect(timer_end)
 	timer_laser.timeout.connect(laser_disappeard)
-
+	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		laser.play()
@@ -93,6 +94,7 @@ func on_monster_died(monster_name: String) -> void:
 	if score >= next_treshold:
 		timer_spawn.wait_time /= 1.2
 		speed_multiplier *= 1.2
+		hud.difficulty_update(speed_multiplier)
 		next_treshold += 10
 	
 

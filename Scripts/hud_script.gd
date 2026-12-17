@@ -5,6 +5,7 @@ class_name HUD
 @onready var label_lives: Label = %LabelLives
 @onready var button_start: Button = %ButtonStart
 @onready var label_game_over: Label = %LabelGameOver
+@onready var label_difficulty: Label = %LabelDifficulty
 
 signal start_pressed
 
@@ -25,6 +26,9 @@ func lives_update(amount: int) -> void:
 	
 	else:
 		label_lives.text = "%s : %d" % [plural, amount]
+
+func difficulty_update(multiplier: float) -> void:
+	label_difficulty.text ="DIFFICULTY : x %.1f" % multiplier
 
 func game_over_visible() -> void:
 	label_game_over.visible = true
