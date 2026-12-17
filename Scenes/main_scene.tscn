@@ -46,3 +46,10 @@ stream = ExtResource("11_76v2p")
 
 [node name="TimerSpawn" type="Timer" parent="." unique_id=1243959153]
 wait_time = 5.0
+
+[node name="LaserOrigin" type="Marker2D" parent="." unique_id=1608984082]
+position = Vector2(1666, 426)
+
+[node name="LaserLine" type="Line2D" parent="." unique_id=54198639]
+width = 5.0
+default_color = Color(0, 1, 0, 1)

@@ -6,8 +6,10 @@ extends Node
 @onready var vivi_lost: AudioStreamPlayer2D = $ViviLost
 
 @onready var target_bonbons: Marker2D = $TargetBonbons
+@onready var laser_origin: Marker2D = $LaserOrigin
 @onready var hud: HUD = %HUD
 @onready var timer_spawn: Timer = $TimerSpawn
+@onready var laser_line: Line2D = $LaserLine
 
 @export var monster_scenes: Array[PackedScene]
 
@@ -44,6 +46,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		laser.play()
+		laser_line.clear_points()
+		laser_line.add_point(laser_origin.global_position)
+		laser_line.add_point(laser_origin.get_global_mouse_position())
+		laser_line.visible = true
 
 func timer_end() -> void:
 	monster_spawner(0)
