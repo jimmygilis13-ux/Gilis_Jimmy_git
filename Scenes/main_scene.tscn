@@ -48,9 +48,18 @@ stream = ExtResource("11_76v2p")
 wait_time = 5.0
 
 [node name="LaserOrigin" type="Marker2D" parent="." unique_id=1608984082]
-position = Vector2(1666, 426)
+position = Vector2(1674, 423)
+
+[node name="LaserOrigin2" type="Marker2D" parent="." unique_id=420990418]
+position = Vector2(1699, 432)
 
 [node name="LaserLine" type="Line2D" parent="." unique_id=54198639]
+z_index = 10
+width = 5.0
+default_color = Color(0, 1, 0, 1)
+
+[node name="LaserLine2" type="Line2D" parent="." unique_id=1308264367]
+z_index = 10
 width = 5.0
 default_color = Color(0, 1, 0, 1)
 

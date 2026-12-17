@@ -7,9 +7,11 @@ extends Node
 
 @onready var target_bonbons: Marker2D = $TargetBonbons
 @onready var laser_origin: Marker2D = $LaserOrigin
+@onready var laser_origin_2: Marker2D = $LaserOrigin2
 @onready var hud: HUD = %HUD
 @onready var timer_spawn: Timer = $TimerSpawn
 @onready var laser_line: Line2D = $LaserLine
+@onready var laser_line_2: Line2D = $LaserLine2
 @onready var timer_laser: Timer = $TimerLaser
 
 @export var monster_scenes: Array[PackedScene]
@@ -52,10 +54,15 @@ func _process(delta: float) -> void:
 		laser_line.add_point(laser_origin.global_position)
 		laser_line.add_point(laser_origin.get_global_mouse_position())
 		laser_line.visible = true
+		laser_line_2.clear_points()
+		laser_line_2.add_point(laser_origin_2.global_position)
+		laser_line_2.add_point(laser_origin.get_global_mouse_position())
+		laser_line_2.visible = true
 		timer_laser.start()
 
 func laser_disappeard() -> void:
 	laser_line.visible = false
+	laser_line_2.visible = false
 
 func timer_end() -> void:
 	monster_spawner(0)
