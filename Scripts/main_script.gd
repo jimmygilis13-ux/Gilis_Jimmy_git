@@ -18,6 +18,7 @@ extends Node
 
 var score: int = 0
 var lives: int = 5
+var points_by_monsters: Dictionary[String, int] = {"Dragofeu": 3, "Louve": 2, "Snake" : 1}
 
 enum GameState { WAITING, RUNNING, LOST }
 var game_state: GameState = GameState.WAITING
@@ -84,7 +85,7 @@ func on_monster_reaches_sweeties() -> void:
 	
 func on_monster_died(monster_name: String) -> void:
 	monster_died.play()
-	score += 1
+	score += points_by_monsters.get(monster_name, score)
 	hud.score_update(score)
 	
 
