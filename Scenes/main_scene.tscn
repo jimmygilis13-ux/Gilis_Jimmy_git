@@ -18,18 +18,19 @@ monster_scenes = Array[PackedScene]([ExtResource("2_mai8y"), ExtResource("3_76v2
 
 [node name="Background" type="Sprite2D" parent="." unique_id=922372716]
 unique_name_in_owner = true
-position = Vector2(564.2223, 325)
-scale = Vector2(0.6166666, 0.6182223)
+position = Vector2(978.79724, 528.00006)
+scale = Vector2(1.0279138, 1.0290927)
 texture = ExtResource("1_52fb6")
 
 [node name="HUD" parent="." unique_id=1980582495 instance=ExtResource("2_jv6wh")]
 unique_name_in_owner = true
 
 [node name="Laser" type="AudioStreamPlayer2D" parent="." unique_id=526654149]
+position = Vector2(-0.20281982, -29)
 stream = ExtResource("5_6ev3c")
 
 [node name="TargetBonbons" type="Marker2D" parent="." unique_id=995328683]
-position = Vector2(993, 570)
+position = Vector2(1680.7971, 944)
 
 [node name="MonsterDied" type="AudioStreamPlayer2D" parent="." unique_id=1003501372]
 stream = ExtResource("6_maf8m")
@@ -44,4 +45,4 @@ stream = ExtResource("8_huasi")
 stream = ExtResource("11_76v2p")
 
 [node name="TimerSpawn" type="Timer" parent="." unique_id=1243959153]
-wait_time = 2.0
+wait_time = 5.0

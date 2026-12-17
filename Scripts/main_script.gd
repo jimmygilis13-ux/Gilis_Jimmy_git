@@ -50,7 +50,7 @@ func timer_end() -> void:
 
 func monster_spawner(index: int) -> void:
 	var monster : Monster = monster_scenes.pick_random().instantiate()
-	monster.position = Vector2(- 100 + index * 200, 525)
+	monster.position = Vector2(- 150 + index * 200, 930)
 	monster.target = target_bonbons
 	monster.died.connect(on_monster_died)
 	monster.has_reached_sweeties.connect(on_monster_reaches_sweeties)

@@ -13,7 +13,7 @@ font_color = Color(1, 0, 1, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_54sln"]
 font = ExtResource("1_5xbx2")
-font_size = 70
+font_size = 111
 font_color = Color(1, 0, 1, 1)
 
 [node name="HUD" type="CanvasLayer" unique_id=1980582495]
@@ -41,21 +41,21 @@ label_settings = SubResource("LabelSettings_445s5")
 
 [node name="ButtonStart" type="Button" parent="." unique_id=2004480903]
 unique_name_in_owner = true
-offset_left = 512.0
-offset_top = 288.0
-offset_right = 640.0
-offset_bottom = 359.0
+offset_left = 840.0
+offset_top = 456.0
+offset_right = 1080.0
+offset_bottom = 592.0
 theme_override_colors/font_color = Color(0.8745098, 0, 0.8745098, 1)
 theme_override_fonts/font = ExtResource("1_5xbx2")
-theme_override_font_sizes/font_size = 31
+theme_override_font_sizes/font_size = 57
 text = "START"
 
 [node name="LabelGameOver" type="Label" parent="." unique_id=2139902300]
 unique_name_in_owner = true
 visible = false
-offset_left = 368.0
-offset_top = 280.0
-offset_right = 786.0
-offset_bottom = 369.0
+offset_left = 616.0
+offset_top = 456.0
+offset_right = 1279.0
+offset_bottom = 625.0
 text = "GAME OVER"
 label_settings = SubResource("LabelSettings_54sln")
