@@ -10,6 +10,7 @@ extends Node
 @onready var hud: HUD = %HUD
 @onready var timer_spawn: Timer = $TimerSpawn
 @onready var laser_line: Line2D = $LaserLine
+@onready var timer_laser: Timer = $TimerLaser
 
 @export var monster_scenes: Array[PackedScene]
 
@@ -42,6 +43,7 @@ func _ready() -> void:
 	#set_state(GameState.RUNNING)
 	hud.start_pressed.connect(on_start_pressed)
 	timer_spawn.timeout.connect(timer_end)
+	timer_laser.timeout.connect(laser_disappeard)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
@@ -50,6 +52,10 @@ func _process(delta: float) -> void:
 		laser_line.add_point(laser_origin.global_position)
 		laser_line.add_point(laser_origin.get_global_mouse_position())
 		laser_line.visible = true
+		timer_laser.start()
+
+func laser_disappeard() -> void:
+	laser_line.visible = false
 
 func timer_end() -> void:
 	monster_spawner(0)

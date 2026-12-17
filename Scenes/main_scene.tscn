@@ -53,3 +53,7 @@ position = Vector2(1666, 426)
 [node name="LaserLine" type="Line2D" parent="." unique_id=54198639]
 width = 5.0
 default_color = Color(0, 1, 0, 1)
+
+[node name="TimerLaser" type="Timer" parent="." unique_id=241087844]
+wait_time = 0.1
+one_shot = true
